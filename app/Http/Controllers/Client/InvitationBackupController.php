@@ -134,7 +134,7 @@ class InvitationBackupController extends Controller
             ]);
         }
 
-        return redirect()->route('client.invitations.edit', $newInvitation)
+        return redirect()->route('client.invitations.show', $newInvitation)
             ->with('success', 'Restore berhasil. Draft undangan baru telah dibuat dari backup.');
     }
 

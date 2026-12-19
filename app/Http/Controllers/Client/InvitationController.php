@@ -611,7 +611,7 @@ class InvitationController extends Controller
         }
 
         if (!$effectivePackage->allowsTemplate((int) $invitation->template_id)) {
-            return redirect()->route('client.invitations.edit', $invitation)
+            return redirect()->route('client.invitations.show', $invitation)
                 ->with('error', "Template undangan ini tidak tersedia pada paket {$effectivePackage->name}. Silakan ubah template atau upgrade paket.");
         }
 

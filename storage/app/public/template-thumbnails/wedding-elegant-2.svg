@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bohoInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1c1c"/>
+      <stop offset="100%" stop-color="#2b261e"/>
+    </linearGradient>
+    <linearGradient id="bohoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#85693b"/>
+      <stop offset="100%" stop-color="#6f5830"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bohoInk)"/>
+  <rect x="255" y="0" width="145" height="300" fill="#cbb99f"/>
+  <rect x="215" y="40" width="140" height="220" rx="70" fill="url(#bohoGold)" opacity="0.92"/>
+  <path d="M235 230 V110 C235 82 257 60 285 60 C313 60 335 82 335 110 V230 Z" fill="none" stroke="#ece1cc" stroke-width="1.2"/>
+  <text x="285" y="138" text-anchor="middle" font-family="'Gilda Display', Georgia, serif" font-size="24" fill="#ece1cc">A &amp; D</text>
+  <path d="M285 152 C285 162 292 169 302 169 C292 169 285 176 285 186 C285 176 278 169 268 169 C278 169 285 162 285 152 Z" fill="#ece1cc" opacity="0.9"/>
+  <text x="128" y="96" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="4" fill="#c9a96a">THE WEDDING OF</text>
+  <text x="128" y="136" text-anchor="middle" font-family="'Gilda Display', Georgia, serif" font-size="26" fill="#ece1cc">Elegan 2</text>
+  <text x="128" y="164" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="16" fill="#c9a96a">Wedding Edition</text>
+  <line x1="68" y1="184" x2="188" y2="184" stroke="rgba(236,225,204,0.45)" stroke-width="1"/>
+  <text x="128" y="206" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="10" letter-spacing="3" fill="#ece1cc">28 . 01 . 2027</text>
+  <rect x="64" y="226" width="128" height="24" fill="none" stroke="#c9a96a" stroke-width="1"/>
+  <text x="128" y="242" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="8" letter-spacing="2.5" fill="#ece1cc">OPEN INVITATION</text>
+</svg>

@@ -163,6 +163,20 @@ class TemplateSeeder extends Seeder
             'is_active' => true,
         ]);
 
+        Template::updateOrCreate(['slug' => 'wedding-elegant-2'], [
+            'name' => 'Wedding Elegant 2',
+            'category' => 'wedding',
+            'thumbnail' => 'template-thumbnails/wedding-elegant-2.svg',
+            'html_path' => 'invitations.templates.wedding-elegnat-2.index',
+            'render_mode' => Template::RENDER_MODE_BLADE,
+            'color_schemes' => [
+                ['primary' => '#1c1c1c', 'secondary' => '#85693b', 'accent' => '#cbb99f'],
+                ['primary' => '#262626', 'secondary' => '#c9a96a', 'accent' => '#ece1cc'],
+            ],
+            'is_premium' => false,
+            'is_active' => true,
+        ]);
+
         Template::updateOrCreate(['slug' => 'wedding-flowers'], [
             'name' => 'Wedding Flowers',
             'category' => 'wedding',

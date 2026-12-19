@@ -106,9 +106,7 @@ class DashboardController extends Controller
         $progress = (int) round(($done / max(1, count($items))) * 100);
 
         $nextAction = collect($items)->firstWhere('done', false);
-        $nextUrl = $invitation->status === 'active'
-            ? route('client.invitations.show', $invitation)
-            : route('client.invitations.edit', $invitation);
+        $nextUrl = route('client.invitations.show', $invitation);
 
         return [
             'progress' => $progress,
