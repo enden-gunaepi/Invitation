@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222831"/>
+      <stop offset="55%" stop-color="#393E46"/>
+      <stop offset="100%" stop-color="#948979"/>
+    </linearGradient>
+    <linearGradient id="creamCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#DFD0B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect x="80" y="30" width="240" height="240" rx="36" fill="url(#creamCard)" stroke="#DFD0B8" stroke-width="2"/>
+  <rect x="95" y="45" width="210" height="210" rx="26" fill="none" stroke="#948979" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <text x="200" y="80" text-anchor="middle" font-family="'Georgia', serif" font-size="11" letter-spacing="3" fill="#393E46" font-weight="600">THE WEDDING OF</text>
+  <text x="200" y="130" text-anchor="middle" font-family="'Almendra', 'Georgia', serif" font-size="30" font-weight="bold" fill="#222831">Rustic Slate</text>
+
+  <path d="M140 150 Q170 145 200 150 T260 150" fill="none" stroke="#948979" stroke-width="1.5"/>
+  <circle cx="200" cy="150" r="3" fill="#948979"/>
+
+  <text x="200" y="185" text-anchor="middle" font-family="'Georgia', serif" font-size="11" fill="#393E46" font-style="italic">Kamis, 31 Desember 2026</text>
+
+  <rect x="140" y="208" width="120" height="28" rx="14" fill="#222831"/>
+  <text x="200" y="226" text-anchor="middle" font-family="'Georgia', serif" font-size="10" font-weight="bold" fill="#DFD0B8" letter-spacing="1">BUKA UNDANGAN</text>
+
+  <path d="M50 70 C55 60, 65 65, 60 75 C55 85, 45 80, 50 70 Z" fill="#948979" opacity="0.7"/>
+  <path d="M340 230 C345 220, 355 225, 350 235 C345 245, 335 240, 340 230 Z" fill="#DFD0B8" opacity="0.85"/>
+  <path d="M330 60 C335 50, 345 55, 340 65 C335 75, 325 70, 330 60 Z" fill="#948979" opacity="0.6"/>
+</svg>

@@ -121,6 +121,20 @@ class TemplateSeeder extends Seeder
             'is_active' => true,
         ]);
 
+        Template::updateOrCreate(['slug' => 'wedding-gnv3-butter'], [
+            'name' => 'Wedding GNV3 Butter',
+            'category' => 'wedding',
+            'thumbnail' => 'template-thumbnails/wedding-gnv3-butter.svg',
+            'html_path' => 'invitations.templates.wedding-gnv3-butter.index',
+            'render_mode' => Template::RENDER_MODE_BLADE,
+            'color_schemes' => [
+                ['primary' => '#F2CF66', 'secondary' => '#4E3F24', 'accent' => '#FFFDF5'],
+                ['primary' => '#D9A73E', 'secondary' => '#FEF6D8', 'accent' => '#FBEEC1'],
+            ],
+            'is_premium' => false,
+            'is_active' => true,
+        ]);
+
         Template::updateOrCreate(['slug' => 'wedding-floral'], [
             'name' => 'Wedding Floral',
             'category' => 'wedding',
@@ -144,6 +158,34 @@ class TemplateSeeder extends Seeder
             'color_schemes' => [
                 ['primary' => '#6b0000', 'secondary' => '#3a0000', 'accent' => '#fcd5d9'],
                 ['primary' => '#721C2C', 'secondary' => '#1a0000', 'accent' => '#FAF0F2'],
+            ],
+            'is_premium' => false,
+            'is_active' => true,
+        ]);
+
+        Template::updateOrCreate(['slug' => 'wedding-rustic-slate'], [
+            'name' => 'Wedding Rustic Slate',
+            'category' => 'wedding',
+            'thumbnail' => 'template-thumbnails/wedding-rustic-slate.svg',
+            'html_path' => 'invitations.templates.wedding-rustic-slate.index',
+            'render_mode' => Template::RENDER_MODE_BLADE,
+            'color_schemes' => [
+                ['primary' => '#222831', 'secondary' => '#393E46', 'accent' => '#DFD0B8'],
+                ['primary' => '#393E46', 'secondary' => '#948979', 'accent' => '#DFD0B8'],
+            ],
+            'is_premium' => false,
+            'is_active' => true,
+        ]);
+
+        Template::updateOrCreate(['slug' => 'wedding-rustic-aqua'], [
+            'name' => 'Wedding Rustic Aqua',
+            'category' => 'wedding',
+            'thumbnail' => 'template-thumbnails/wedding-rustic-aqua.svg',
+            'html_path' => 'invitations.templates.wedding-rustic-aqua.index',
+            'render_mode' => Template::RENDER_MODE_BLADE,
+            'color_schemes' => [
+                ['primary' => '#0284C7', 'secondary' => '#22D3EE', 'accent' => '#E0F7FA'],
+                ['primary' => '#0369A1', 'secondary' => '#06B6D4', 'accent' => '#FFFFFF'],
             ],
             'is_premium' => false,
             'is_active' => true,
