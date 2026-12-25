@@ -78,13 +78,15 @@
                                 Pull Update
                             </button>
                         </form>
-                        <form method="POST" action="{{ route('admin.system.update.sync') }}" onsubmit="return confirm('Jalankan sinkronisasi template, migrasi, bersihkan cache, dan cek symlink storage?')">
-                            @csrf
-                            <button class="btn btn-secondary" type="submit">
-                                <span class="material-symbols-outlined" style="font-size:18px;">deployed_code_update</span>
-                                Sinkronkan Template &amp; Cache
-                            </button>
-                        </form>
+                        @if (\Illuminate\Support\Facades\Route::has('admin.system.update.sync'))
+                            <form method="POST" action="{{ route('admin.system.update.sync') }}" onsubmit="return confirm('Jalankan sinkronisasi template, migrasi, bersihkan cache, dan cek symlink storage?')">
+                                @csrf
+                                <button class="btn btn-secondary" type="submit">
+                                    <span class="material-symbols-outlined" style="font-size:18px;">deployed_code_update</span>
+                                    Sinkronkan Template &amp; Cache
+                                </button>
+                            </form>
+                        @endif
                     </div>
                 </div>
                 <p class="text-xs mt-3" style="color: var(--text-tertiary);">
