@@ -51,9 +51,9 @@ class TemplateDemoController extends Controller
             'status' => 'active',
             'published_at' => $now,
             'expires_at' => $eventDate->copy()->addDays(14),
-            'cover_photo' => 'model/fotomodel1.png',
-            'groom_photo' => 'model/fotomodel2.png',
-            'bride_photo' => 'model/fotomodel3.png',
+            'cover_photo' => 'assets/model/fotomodel1.png',
+            'groom_photo' => 'assets/model/fotomodel2.png',
+            'bride_photo' => 'assets/model/fotomodel3.png',
             'venue_lat' => -6.917464,
             'venue_lng' => 107.619125,
             'groom_instagram' => '@raka_pratama',
@@ -66,10 +66,10 @@ class TemplateDemoController extends Controller
 
         $invitation->setRelation('template', $template);
         $invitation->setRelation('photos', collect([
-            new InvitationPhoto(['file_path' => 'model/fotomodel4.png', 'caption' => 'Momen 1']),
-            new InvitationPhoto(['file_path' => 'model/fotomodel5.png', 'caption' => 'Momen 2']),
-            new InvitationPhoto(['file_path' => 'model/fotomodel6.png', 'caption' => 'Momen 3']),
-            new InvitationPhoto(['file_path' => 'model/fotomodel7.png', 'caption' => 'Momen 4']),
+            new InvitationPhoto(['file_path' => 'assets/model/fotomodel4.png', 'caption' => 'Momen 1']),
+            new InvitationPhoto(['file_path' => 'assets/model/fotomodel5.png', 'caption' => 'Momen 2']),
+            new InvitationPhoto(['file_path' => 'assets/model/fotomodel6.png', 'caption' => 'Momen 3']),
+            new InvitationPhoto(['file_path' => 'assets/model/fotomodel7.png', 'caption' => 'Momen 4']),
         ]));
         $invitation->setRelation('events', collect([
             new InvitationEvent([
@@ -94,13 +94,13 @@ class TemplateDemoController extends Controller
                 'year' => '2020',
                 'title' => 'Pertemuan Pertama',
                 'description' => 'Awal perkenalan kami dimulai dari pertemuan sederhana.',
-                'photo_path' => 'model/fotomodel7.png',
+                'photo_path' => 'assets/model/fotomodel7.png',
             ]),
             new LoveStory([
                 'year' => '2024',
                 'title' => 'Lamaran',
                 'description' => 'Dengan izin Allah, kami melangkah ke jenjang yang lebih serius.',
-                'photo_path' => 'model/fotomodel1.png',
+                'photo_path' => 'assets/model/fotomodel1.png',
             ]),
         ]));
         $invitation->setRelation('bankAccounts', collect([

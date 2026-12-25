@@ -2,9 +2,13 @@
 
 namespace App\Services;
 
+use Database\Seeders\TemplateSeeder;
 use Illuminate\Contracts\Process\ProcessResult;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Process;
 use RuntimeException;
+use Throwable;
 
 class SystemUpdateService
 {
@@ -92,16 +96,88 @@ class SystemUpdateService
                 $available['configured_branch'],
             ]);
 
+            $postUpdate = $this->runPostUpdateTasks();
+
             return [
                 'updated' => true,
                 'before' => $before,
                 'after' => $this->status(false),
                 'output' => trim($result->output()),
+                'post_update' => $postUpdate,
             ];
         } finally {
             flock($lock, LOCK_UN);
             fclose($lock);
         }
+    }
+
+    public function runPostUpdateTasks(): array
+    {
+        $steps = [];
+        $hasErrors = false;
+
+        $tasks = [
+            'migrate' => function () {
+                Artisan::call('migrate', ['--force' => true]);
+                return 'Migrasi selesai';
+            },
+            'template_seeder' => function () {
+                Artisan::call('db:seed', [
+                    '--class' => TemplateSeeder::class,
+                    '--force' => true,
+                ]);
+                return 'TemplateSeeder disinkronkan';
+            },
+            'view_clear' => function () {
+                Artisan::call('view:clear');
+                return 'Cache view dibersihkan';
+            },
+            'route_clear' => function () {
+                Artisan::call('route:clear');
+                return 'Cache route dibersihkan';
+            },
+            'config_clear' => function () {
+                Artisan::call('config:clear');
+                return 'Cache config dibersihkan';
+            },
+            'cache_clear' => function () {
+                Artisan::call('cache:clear');
+                Cache::forget('admin:dashboard:stats:v1');
+                return 'Cache aplikasi dibersihkan';
+            },
+            'storage_link' => function () {
+                $linkPath = public_path('storage');
+                if (file_exists($linkPath) || is_link($linkPath)) {
+                    return 'Symlink storage sudah tersedia';
+                }
+
+                Artisan::call('storage:link');
+                return 'Symlink storage dibuat';
+            },
+        ];
+
+        foreach ($tasks as $key => $task) {
+            try {
+                $message = $task();
+                $steps[] = ['key' => $key, 'ok' => true, 'message' => $message];
+            } catch (Throwable $exception) {
+                report($exception);
+                $hasErrors = true;
+                $steps[] = ['key' => $key, 'ok' => false, 'message' => $exception->getMessage()];
+            }
+        }
+
+        $okCount = count(array_filter($steps, fn (array $step) => $step['ok']));
+        $failCount = count($steps) - $okCount;
+        $summary = $failCount === 0
+            ? "Sinkronisasi selesai ({$okCount}/".count($steps).' langkah berhasil).'
+            : "Sinkronisasi selesai dengan catatan ({$okCount} berhasil, {$failCount} gagal).";
+
+        return [
+            'steps' => $steps,
+            'has_errors' => $hasErrors,
+            'summary' => $summary,
+        ];
     }
 
     private function fetch(): void

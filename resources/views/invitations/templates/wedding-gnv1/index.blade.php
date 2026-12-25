@@ -35,9 +35,9 @@
     @php
         $isDemoMode = (bool) ($demoMode ?? false);
         $personalization = $personalization ?? ['greeting' => 'Tamu Undangan', 'cta' => 'Konfirmasi Kehadiran', 'rsvp_hint' => 'Mohon konfirmasi kehadiran Anda.'];
-        $coverPhoto = $invitation->cover_photo ? asset('storage/' . $invitation->cover_photo) : null;
-        $groomPhoto = $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : $coverPhoto;
-        $bridePhoto = $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : $coverPhoto;
+        $coverPhoto = $invitation->cover_photo ? \App\Support\MediaUrl::resolve($invitation->cover_photo) : null;
+        $groomPhoto = $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : $coverPhoto;
+        $bridePhoto = $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : $coverPhoto;
         $guestName = $guest->name ?? 'Tamu Undangan';
         $coupleName = trim(($invitation->groom_name ?? 'Mempelai Pria') . ' & ' . ($invitation->bride_name ?? 'Mempelai Wanita'));
         $eventDateText = $invitation->event_date ? $invitation->event_date->translatedFormat('d F Y') : '-';
@@ -58,7 +58,7 @@
             ? $mapsUrl
             : route('invitation.map.click', ['slug' => $invitation->slug, 'token' => $guest->token ?? null]);
         $guestInvitationUrl = !empty($guest?->token) ? $guest->getInvitationUrl() : $invitation->getPublicUrl();
-        $slideshowImages = $invitation->photos->map(fn($photo) => asset('storage/' . $photo->file_path))->values()->all();
+        $slideshowImages = $invitation->photos->map(fn($photo) => \App\Support\MediaUrl::resolve($photo->file_path))->values()->all();
         if (count($slideshowImages) === 0 && $coverPhoto) {
             $slideshowImages[] = $coverPhoto;
         }
@@ -266,7 +266,7 @@
                     <h3 class="font-title text-3xl text-center mb-7">Galeri</h3>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                         @foreach($invitation->photos as $photo)
-                            <img src="{{ asset('storage/' . $photo->file_path) }}" alt="Galeri foto" loading="lazy"
+                            <img src="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}" alt="Galeri foto" loading="lazy"
                                 decoding="async" data-lightbox="gallery"
                                 class="w-full h-44 object-cover rounded-xl cursor-zoom-in">
                         @endforeach
@@ -283,7 +283,7 @@
                         @foreach($invitation->loveStories as $story)
                             <article class="bg-white/90 text-slate-900 rounded-2xl p-4">
                                 @if($story->photo_path)
-                                    <img src="{{ asset('storage/' . $story->photo_path) }}" alt="{{ $story->title }}"
+                                    <img src="{{ \App\Support\MediaUrl::resolve($story->photo_path) }}" alt="{{ $story->title }}"
                                         class="w-full h-40 object-cover rounded-xl mb-4">
                                 @endif
                                 <h4 class="font-semibold">{{ $story->title }}</h4>
@@ -428,7 +428,7 @@
 
     @if($invitation->music_url)
         <audio id="bgMusic" loop>
-            <source src="{{ asset('storage/' . $invitation->music_url) }}" type="audio/mpeg">
+            <source src="{{ \App\Support\MediaUrl::resolve($invitation->music_url) }}" type="audio/mpeg">
         </audio>
     @endif
 

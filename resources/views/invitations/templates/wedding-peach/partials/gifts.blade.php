@@ -1,7 +1,7 @@
 <!-- Wedding Gift Section -->
 @php
     $bgPhoto = $invitation->photos->first();
-    $bgUrl = $bgPhoto ? asset('storage/' . $bgPhoto->file_path) : 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80';
+    $bgUrl = $bgPhoto ? \App\Support\MediaUrl::resolve($bgPhoto->file_path) : 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80';
 @endphp
 <section id="gifts" class="relative mb-stack-xl mt-stack-xl py-stack-xl text-center flex flex-col items-center overflow-hidden">
     

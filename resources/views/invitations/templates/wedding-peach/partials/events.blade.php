@@ -28,7 +28,7 @@
                     $photo = $invitation->photos->skip($index)->first() ?? $invitation->photos->first();
                 @endphp
                 <div class="w-full aspect-[4/3] bg-surface-variant overflow-hidden relative">
-                    <img src="{{ $photo ? asset('storage/' . $photo->file_path) : 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80' }}" 
+                    <img src="{{ $photo ? \App\Support\MediaUrl::resolve($photo->file_path) : 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80' }}" 
                          alt="{{ $event->event_name }}" 
                          class="w-full h-full object-cover"/>
                     <!-- Subtle overlay to blend top edges -->

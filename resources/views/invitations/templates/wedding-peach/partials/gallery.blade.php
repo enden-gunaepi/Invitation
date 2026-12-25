@@ -17,7 +17,7 @@
             @endphp
             <div class="masonry-item {{ $aspect }} {{ $masonryClass }} overflow-hidden rounded-[24px] shadow-[0px_8px_24px_rgba(47,47,47,0.08)] group" data-aos="fade-up" data-aos-delay="{{ ($index % 2) * 100 }}">
                 <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                     src="{{ asset('storage/' . $photo->file_path) }}" 
+                     src="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}" 
                      alt="Gallery Photo {{ $index + 1 }}"/>
             </div>
         @endforeach

@@ -18,14 +18,14 @@
         $guestName = $guest->name ?? (request('to') ?: 'Tamu Undangan');
         $guestInvitationUrl = !empty($guest?->token) ? $guest->getInvitationUrl() : $invitation->getPublicUrl();
 
-        $coverPhoto = $invitation->cover_photo ? asset('storage/' . $invitation->cover_photo) : null;
-        $groomPhoto = $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : null;
-        $bridePhoto = $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : null;
-        $igStoryPhoto = $invitation->ig_story_photo ? asset('storage/' . $invitation->ig_story_photo) : null;
-        $musicUrl = $invitation->music_signed_url ?? ($invitation->music_url ? asset('storage/' . $invitation->music_url) : null);
+        $coverPhoto = $invitation->cover_photo ? \App\Support\MediaUrl::resolve($invitation->cover_photo) : null;
+        $groomPhoto = $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : null;
+        $bridePhoto = $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : null;
+        $igStoryPhoto = $invitation->ig_story_photo ? \App\Support\MediaUrl::resolve($invitation->ig_story_photo) : null;
+        $musicUrl = $invitation->music_signed_url ?? ($invitation->music_url ? \App\Support\MediaUrl::resolve($invitation->music_url) : null);
 
         $galleryPhotos = $invitation->photos;
-        $heroPhoto = $coverPhoto ?: ($galleryPhotos->first() ? asset('storage/' . $galleryPhotos->first()->file_path) : null);
+        $heroPhoto = $coverPhoto ?: ($galleryPhotos->first() ? \App\Support\MediaUrl::resolve($galleryPhotos->first()->file_path) : null);
 
         $eventDateText = $invitation->event_date ? $invitation->event_date->translatedFormat('l, d F Y') : 'Minggu, 30 Mei 2027';
         $eventDayName = $invitation->event_date ? $invitation->event_date->translatedFormat('l') : 'Minggu';
@@ -533,7 +533,7 @@
                             <div class="rv {{ $i % 2 ? 'r' : 'l' }} relative flex rounded-3xl border border-zinc-200 shadow-md overflow-hidden bg-white">
                                 <div class="absolute top-0 {{ $i % 2 ? 'right-0' : 'left-0' }} w-1/2 h-1.5 bg-zinc-700"></div>
                                 @if($story->photo_path)
-                                    <img src="{{ asset('storage/' . $story->photo_path) }}" alt="{{ $story->title }}" class="w-2/5 object-cover">
+                                    <img src="{{ \App\Support\MediaUrl::resolve($story->photo_path) }}" alt="{{ $story->title }}" class="w-2/5 object-cover">
                                 @else
                                     <div class="w-2/5 bg-zinc-800 flex items-center justify-center text-gold">
                                         <iconify-icon icon="solar:heart-bold" class="text-3xl"></iconify-icon>
@@ -583,7 +583,7 @@
             <!-- GALERI -->
             <section id="gallery" class="bg-ink pt-0 pb-12 text-white text-center">
                 @if($galleryPhotos && $galleryPhotos->count() > 0)
-                    <img src="{{ asset('storage/' . $galleryPhotos->first()->file_path) }}" alt="Galeri Utama" class="gal w-full h-72 object-cover rounded-b-xl cursor-zoom-in" onclick="openLightbox(this.src)">
+                    <img src="{{ \App\Support\MediaUrl::resolve($galleryPhotos->first()->file_path) }}" alt="Galeri Utama" class="gal w-full h-72 object-cover rounded-b-xl cursor-zoom-in" onclick="openLightbox(this.src)">
                 @else
                     <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="" class="gal w-full h-72 object-cover rounded-b-xl cursor-zoom-in" onclick="openLightbox(this.src)">
                 @endif
@@ -592,7 +592,7 @@
                 <div class="grid grid-cols-2 gap-2 px-5 mt-5">
                     @if($galleryPhotos && $galleryPhotos->count() > 1)
                         @foreach($galleryPhotos->slice(1) as $idx => $photo)
-                            <img src="{{ asset('storage/' . $photo->file_path) }}" alt="{{ $photo->caption ?: 'Galeri ' . ($idx + 2) }}" class="gal rv z w-full aspect-[3/4] object-cover cursor-zoom-in rounded-lg shadow-md hover:opacity-90 transition" onclick="openLightbox(this.src)">
+                            <img src="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}" alt="{{ $photo->caption ?: 'Galeri ' . ($idx + 2) }}" class="gal rv z w-full aspect-[3/4] object-cover cursor-zoom-in rounded-lg shadow-md hover:opacity-90 transition" onclick="openLightbox(this.src)">
                         @endforeach
                     @else
                         <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="" class="gal rv z w-full aspect-[3/4] object-cover cursor-zoom-in rounded-lg shadow-md" onclick="openLightbox(this.src)">

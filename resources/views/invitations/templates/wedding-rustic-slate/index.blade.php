@@ -15,14 +15,14 @@
         $guestName = $guest->name ?? (request('to') ?: 'Tamu Undangan');
         $guestInvitationUrl = !empty($guest?->token) ? $guest->getInvitationUrl() : $invitation->getPublicUrl();
 
-        $coverPhoto = $invitation->cover_photo ? asset('storage/' . $invitation->cover_photo) : null;
-        $groomPhoto = $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : null;
-        $bridePhoto = $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : null;
-        $igStoryPhoto = $invitation->ig_story_photo ? asset('storage/' . $invitation->ig_story_photo) : null;
-        $musicUrl = $invitation->music_signed_url ?? ($invitation->music_url ? asset('storage/' . $invitation->music_url) : null);
+        $coverPhoto = $invitation->cover_photo ? \App\Support\MediaUrl::resolve($invitation->cover_photo) : null;
+        $groomPhoto = $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : null;
+        $bridePhoto = $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : null;
+        $igStoryPhoto = $invitation->ig_story_photo ? \App\Support\MediaUrl::resolve($invitation->ig_story_photo) : null;
+        $musicUrl = $invitation->music_signed_url ?? ($invitation->music_url ? \App\Support\MediaUrl::resolve($invitation->music_url) : null);
 
         $galleryPhotos = $invitation->photos;
-        $heroPhoto = $coverPhoto ?: ($galleryPhotos->first() ? asset('storage/' . $galleryPhotos->first()->file_path) : null);
+        $heroPhoto = $coverPhoto ?: ($galleryPhotos->first() ? \App\Support\MediaUrl::resolve($galleryPhotos->first()->file_path) : null);
 
         $eventDateText = $invitation->event_date ? $invitation->event_date->translatedFormat('l, d F Y') : 'Kamis, 31 Desember 2026';
         $eventDayName = $invitation->event_date ? $invitation->event_date->translatedFormat('l') : 'Kamis';
@@ -501,7 +501,7 @@
                             <div class="bg-rose/40 border border-rose rounded-3xl shadow-md overflow-hidden text-center {{ $i % 2 ? 'fade-r' : 'fade-l' }}">
                                 @if($story->photo_path)
                                     <div class="h-36 ph relative">
-                                        <img src="{{ asset('storage/' . $story->photo_path) }}" class="w-full h-full object-cover" alt="{{ $story->title }}">
+                                        <img src="{{ \App\Support\MediaUrl::resolve($story->photo_path) }}" class="w-full h-full object-cover" alt="{{ $story->title }}">
                                         <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
                                     </div>
                                 @endif
@@ -576,8 +576,8 @@
                 <div id="gal" class="grid grid-cols-2 gap-2 mt-6">
                     @if($galleryPhotos && $galleryPhotos->count() > 0)
                         @foreach($galleryPhotos as $idx => $photo)
-                            <div class="rounded-xl overflow-hidden ph aspect-[3/4] zoom cursor-pointer relative group {{ $idx == 0 ? 'col-span-2 !aspect-video' : '' }}" onclick="openLightbox('{{ asset('storage/' . $photo->file_path) }}')">
-                                <img src="{{ asset('storage/' . $photo->file_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="{{ $photo->caption ?: 'Galeri ' . ($idx + 1) }}">
+                            <div class="rounded-xl overflow-hidden ph aspect-[3/4] zoom cursor-pointer relative group {{ $idx == 0 ? 'col-span-2 !aspect-video' : '' }}" onclick="openLightbox('{{ \App\Support\MediaUrl::resolve($photo->file_path) }}')">
+                                <img src="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="{{ $photo->caption ?: 'Galeri ' . ($idx + 1) }}">
                                 <div class="absolute inset-0 bg-marun/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
                                     <iconify-icon icon="solar:magnifer-zoom-in-bold-duotone" class="text-3xl"></iconify-icon>
                                 </div>

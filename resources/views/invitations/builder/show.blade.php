@@ -13,11 +13,11 @@
             return null;
         }
 
-        if (Str::startsWith($path, ['http://', 'https://', '//'])) {
+        if (Str::startsWith($path, ['//'])) {
             return $path;
         }
 
-        return asset('storage/' . ltrim($path, '/'));
+        return \App\Support\MediaUrl::resolve($path);
     };
 
     $fontMap = [

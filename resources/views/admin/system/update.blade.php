@@ -78,8 +78,18 @@
                                 Pull Update
                             </button>
                         </form>
+                        <form method="POST" action="{{ route('admin.system.update.sync') }}" onsubmit="return confirm('Jalankan sinkronisasi template, migrasi, bersihkan cache, dan cek symlink storage?')">
+                            @csrf
+                            <button class="btn btn-secondary" type="submit">
+                                <span class="material-symbols-outlined" style="font-size:18px;">deployed_code_update</span>
+                                Sinkronkan Template &amp; Cache
+                            </button>
+                        </form>
                     </div>
                 </div>
+                <p class="text-xs mt-3" style="color: var(--text-tertiary);">
+                    Setiap Pull Update otomatis menjalankan migrasi, <code>TemplateSeeder</code>, pembersihan cache (view/route/config/app), dan pengecekan <code>storage:link</code>.
+                </p>
                 @if (!$repository['enabled'])
                     <p class="text-sm mt-4" style="color: var(--danger);">Update dari panel dinonaktifkan oleh SYSTEM_UPDATE_ENABLED.</p>
                 @elseif ($repository['dirty'])

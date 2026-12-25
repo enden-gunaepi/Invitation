@@ -31,7 +31,7 @@ class UpdateSystemFromGit extends Command
 
             $result = $systemUpdate->update();
             $message = $result['updated']
-                ? "Auto update berhasil: {$result['before']['current_commit']} -> {$result['after']['current_commit']}."
+                ? "Auto update berhasil: {$result['before']['current_commit']} -> {$result['after']['current_commit']}. ".($result['post_update']['summary'] ?? '')
                 : 'Repository sudah terbaru.';
 
             Setting::set('system_update_last_checked_at', now()->toDateTimeString(), 'system');

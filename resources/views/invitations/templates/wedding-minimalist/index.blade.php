@@ -5,13 +5,13 @@
     $guestName = $guest->name ?? 'Tamu Undangan';
 
     $coverPhoto = isset($invitation->cover_photo) && $invitation->cover_photo
-        ? asset('storage/' . $invitation->cover_photo) 
+        ? \App\Support\MediaUrl::resolve($invitation->cover_photo) 
         : asset('assets_invitation/model/fotomodel1.png');
     $bridePhoto = isset($invitation->bride_photo) && $invitation->bride_photo
-        ? asset('storage/' . $invitation->bride_photo) 
+        ? \App\Support\MediaUrl::resolve($invitation->bride_photo) 
         : asset('assets_invitation/model/fotomodel2.png');
     $groomPhoto = isset($invitation->groom_photo) && $invitation->groom_photo
-        ? asset('storage/' . $invitation->groom_photo) 
+        ? \App\Support\MediaUrl::resolve($invitation->groom_photo) 
         : asset('assets_invitation/model/fotomodel3.png');
     
     $brideName = $invitation->bride_name ?? 'Mempelai Wanita';
@@ -41,7 +41,7 @@
     $brideInstagram = $invitation->bride_instagram ?? '#';
     $groomInstagram = $invitation->groom_instagram ?? '#';
     
-    $musicUrl = $invitation->music_url ? ($invitation->music_signed_url ?? asset('storage/' . $invitation->music_url)) : null;
+    $musicUrl = $invitation->music_url ? ($invitation->music_signed_url ?? \App\Support\MediaUrl::resolve($invitation->music_url)) : null;
 
     $rawEvents = (isset($invitation->events) && $invitation->events->count() > 0)
         ? $invitation->events
@@ -84,7 +84,7 @@
     $targetCountdownIso = $targetDateObj->format('Y-m-d') . 'T' . $targetTimeStr;
 
     $photos = isset($invitation->photos) && $invitation->photos->count() > 0 
-        ? $invitation->photos->map(fn($p) => asset('storage/' . $p->file_path)) 
+        ? $invitation->photos->map(fn($p) => \App\Support\MediaUrl::resolve($p->file_path)) 
         : collect([
             asset('assets_invitation/model/fotomodel4.png'),
             asset('assets_invitation/model/fotomodel5.png'),
@@ -154,7 +154,7 @@
     $igGroomName = $groomName;
     $igCoupleName = trim($igBrideName . ' & ' . $igGroomName, ' &');
     $igStoryPhoto = isset($invitation->ig_story_photo) && $invitation->ig_story_photo 
-        ? asset('storage/' . $invitation->ig_story_photo)
+        ? \App\Support\MediaUrl::resolve($invitation->ig_story_photo)
         : $coverPhoto;
 
     $loveStoryItems = (isset($invitation->loveStories) && $invitation->loveStories->count() > 0)
@@ -163,7 +163,7 @@
                 'year'        => $story->year,
                 'title'       => $story->title,
                 'description' => $story->description,
-                'background'  => $story->photo_path ? asset('storage/' . $story->photo_path) : $coverPhoto,
+                'background'  => $story->photo_path ? \App\Support\MediaUrl::resolve($story->photo_path) : $coverPhoto,
             ];
           })
         : collect([

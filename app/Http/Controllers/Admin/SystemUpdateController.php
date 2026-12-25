@@ -63,20 +63,41 @@ class SystemUpdateController extends Controller
         try {
             $result = $this->systemUpdate->update();
             $message = $result['updated']
-                ? "Update berhasil: {$result['before']['current_commit']} → {$result['after']['current_commit']}."
+                ? "Update berhasil: {$result['before']['current_commit']} → {$result['after']['current_commit']}. ".($result['post_update']['summary'] ?? '')
                 : 'Repository sudah menggunakan versi terbaru.';
 
             Setting::set('system_update_last_checked_at', now()->toDateTimeString(), 'system');
             if ($result['updated']) {
                 Setting::set('system_update_last_updated_at', now()->toDateTimeString(), 'system');
             }
-            Setting::set('system_update_last_message', $message, 'system');
+            Setting::set('system_update_last_message', trim($message), 'system');
 
-            return back()->with('success', $message);
+            $flashType = ($result['post_update']['has_errors'] ?? false) ? 'error' : 'success';
+
+            return back()->with($flashType, trim($message));
         } catch (Throwable $exception) {
             report($exception);
             Setting::set('system_update_last_message', $exception->getMessage(), 'system');
             return back()->with('error', 'Update dibatalkan: '.$exception->getMessage());
+        }
+    }
+
+    public function sync(): RedirectResponse
+    {
+        try {
+            $postUpdate = $this->systemUpdate->runPostUpdateTasks();
+            $details = collect($postUpdate['steps'])
+                ->map(fn (array $step) => ($step['ok'] ? '✓ ' : '✗ ').$step['message'])
+                ->implode(' | ');
+            $message = $postUpdate['summary'].' '.$details;
+
+            Setting::set('system_update_last_message', $message, 'system');
+
+            return back()->with($postUpdate['has_errors'] ? 'error' : 'success', $message);
+        } catch (Throwable $exception) {
+            report($exception);
+            Setting::set('system_update_last_message', $exception->getMessage(), 'system');
+            return back()->with('error', 'Sinkronisasi gagal: '.$exception->getMessage());
         }
     }
 

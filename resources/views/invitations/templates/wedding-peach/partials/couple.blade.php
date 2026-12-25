@@ -13,7 +13,7 @@
         
         <!-- Portrait Image -->
         <div class="w-full max-w-sm aspect-[3/4] rounded-[24px] overflow-hidden shadow-2xl relative group" data-aos="fade-up" data-aos-delay="100">
-            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale hover:grayscale-0" src="{{ $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80' }}" alt="{{ $invitation->groom_name }}"/>
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale hover:grayscale-0" src="{{ $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80' }}" alt="{{ $invitation->groom_name }}"/>
             <!-- Elegant Inner Border -->
             <div class="absolute inset-4 border border-white/20 rounded-[12px] pointer-events-none"></div>
         </div>
@@ -50,7 +50,7 @@
         
         <!-- Portrait Image -->
         <div class="w-full max-w-sm aspect-[3/4] rounded-[24px] overflow-hidden shadow-2xl relative group" data-aos="fade-up" data-aos-delay="100">
-            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale hover:grayscale-0" src="{{ $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&q=80' }}" alt="{{ $invitation->bride_name }}"/>
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale hover:grayscale-0" src="{{ $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&q=80' }}" alt="{{ $invitation->bride_name }}"/>
             <div class="absolute inset-4 border border-white/20 rounded-[12px] pointer-events-none"></div>
         </div>
         

@@ -204,7 +204,7 @@
             </div>
         </button>
         <audio id="wedding-audio" loop>
-            <source src="{{ asset('storage/' . $invitation->music_url) }}" type="audio/mpeg">
+            <source src="{{ \App\Support\MediaUrl::resolve($invitation->music_url) }}" type="audio/mpeg">
         </audio>
     </div>
     @endif

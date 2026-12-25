@@ -2,7 +2,7 @@
 <section id="hero" class="relative min-h-[100svh] flex flex-col items-center justify-center px-margin-page pt-16 pb-8 overflow-hidden">
     <!-- Background Image -->
     <div class="absolute inset-0 z-0">
-        <div class="w-full h-full bg-cover bg-center" style="background-image: url('{{ $invitation->cover_photo ? asset('storage/' . $invitation->cover_photo) : 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80' }}');"></div>
+        <div class="w-full h-full bg-cover bg-center" style="background-image: url('{{ $invitation->cover_photo ? \App\Support\MediaUrl::resolve($invitation->cover_photo) : 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80' }}');"></div>
         <!-- Dark Gradient for Text Legibility -->
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
     </div>

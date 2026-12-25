@@ -15,17 +15,17 @@
         $guestName = $guest->name ?? (request('to') ?: 'Tamu Undangan');
         $guestInvitationUrl = !empty($guest?->token) ? $guest->getInvitationUrl() : $invitation->getPublicUrl();
 
-        $coverPhoto = $invitation->cover_photo ? asset('storage/' . $invitation->cover_photo) : null;
-        $groomPhoto = $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : null;
-        $bridePhoto = $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : null;
-        $igStoryPhoto = $invitation->ig_story_photo ? asset('storage/' . $invitation->ig_story_photo) : null;
-        $musicUrl = $invitation->music_url ? asset('storage/' . $invitation->music_url) : null;
+        $coverPhoto = $invitation->cover_photo ? \App\Support\MediaUrl::resolve($invitation->cover_photo) : null;
+        $groomPhoto = $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : null;
+        $bridePhoto = $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : null;
+        $igStoryPhoto = $invitation->ig_story_photo ? \App\Support\MediaUrl::resolve($invitation->ig_story_photo) : null;
+        $musicUrl = $invitation->music_url ? \App\Support\MediaUrl::resolve($invitation->music_url) : null;
 
         $galleryPhotos = $invitation->photos;
-        $heroPhoto = $coverPhoto ?: ($galleryPhotos->first() ? asset('storage/' . $galleryPhotos->first()->file_path) : null);
+        $heroPhoto = $coverPhoto ?: ($galleryPhotos->first() ? \App\Support\MediaUrl::resolve($galleryPhotos->first()->file_path) : null);
         $desktopBgPhoto = $galleryPhotos->count() > 1 
-            ? asset('storage/' . $galleryPhotos[1]->file_path) 
-            : ($coverPhoto ?: ($galleryPhotos->first() ? asset('storage/' . $galleryPhotos->first()->file_path) : null));
+            ? \App\Support\MediaUrl::resolve($galleryPhotos[1]->file_path) 
+            : ($coverPhoto ?: ($galleryPhotos->first() ? \App\Support\MediaUrl::resolve($galleryPhotos->first()->file_path) : null));
 
         $eventDateText = $invitation->event_date ? $invitation->event_date->translatedFormat('l, d F Y') : 'Rabu, 30 Desember 2026';
         $eventDateShort = $invitation->event_date ? $invitation->event_date->translatedFormat('d F Y') : '30 Desember 2026';
@@ -470,8 +470,8 @@
                     <p class="text-xs text-peach mt-1 reveal">Potret kebersamaan perjalanan cinta kami</p>
 
                     <!-- Foto Utama Galeri -->
-                    <div class="mt-6 aspect-video ph rounded-xl overflow-hidden relative zoom cursor-pointer shadow-2xl group border border-rose/20" onclick="openLightbox('{{ asset('storage/' . $galleryPhotos->first()->file_path) }}')">
-                        <img src="{{ asset('storage/' . $galleryPhotos->first()->file_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="Galeri Utama" onerror="this.style.display='none'">
+                    <div class="mt-6 aspect-video ph rounded-xl overflow-hidden relative zoom cursor-pointer shadow-2xl group border border-rose/20" onclick="openLightbox('{{ \App\Support\MediaUrl::resolve($galleryPhotos->first()->file_path) }}')">
+                        <img src="{{ \App\Support\MediaUrl::resolve($galleryPhotos->first()->file_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="Galeri Utama" onerror="this.style.display='none'">
                         <div class="absolute inset-0 bg-darkcharcoal/30 group-hover:bg-darkcharcoal/50 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
                             <iconify-icon icon="solar:magnifer-zoom-in-linear" class="text-3xl text-cream drop-shadow-md"></iconify-icon>
                         </div>
@@ -480,8 +480,8 @@
                     <!-- Grid Foto Galeri -->
                     <div class="grid grid-cols-2 gap-2 mt-2">
                         @foreach($galleryPhotos->slice(1, 6) as $photo)
-                            <div class="aspect-square ph overflow-hidden rounded-lg zoom cursor-pointer shadow-lg group relative border border-rose/20" onclick="openLightbox('{{ asset('storage/' . $photo->file_path) }}')">
-                                <img src="{{ asset('storage/' . $photo->file_path) }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="{{ $photo->caption ?: 'Galeri Foto' }}" loading="lazy" onerror="this.style.display='none'">
+                            <div class="aspect-square ph overflow-hidden rounded-lg zoom cursor-pointer shadow-lg group relative border border-rose/20" onclick="openLightbox('{{ \App\Support\MediaUrl::resolve($photo->file_path) }}')">
+                                <img src="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="{{ $photo->caption ?: 'Galeri Foto' }}" loading="lazy" onerror="this.style.display='none'">
                                 <div class="absolute inset-0 bg-darkcharcoal/30 group-hover:bg-darkcharcoal/50 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
                                     <iconify-icon icon="solar:magnifer-zoom-in-linear" class="text-2xl text-cream drop-shadow-md"></iconify-icon>
                                 </div>
@@ -501,7 +501,7 @@
                             <div class="bg-white rounded-xl p-5 shadow-md reveal border border-rose/20">
                                 @if($story->photo_path)
                                     <div class="aspect-video w-full rounded-lg overflow-hidden mb-3 ph">
-                                        <img src="{{ asset('storage/' . $story->photo_path) }}" alt="{{ $story->title }}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                                        <img src="{{ \App\Support\MediaUrl::resolve($story->photo_path) }}" alt="{{ $story->title }}" class="w-full h-full object-cover" onerror="this.style.display='none'">
                                     </div>
                                 @endif
                                 <span class="inline-flex items-center gap-1 bg-rose text-darkcharcoal text-[10px] font-bold px-2.5 py-0.5 rounded-full">

@@ -22,7 +22,7 @@
 
     $guestName = $guest->name ?? (request('to') ?: '');
 
-    $storageUrl = static fn (?string $path): ?string => $path ? asset('storage/' . ltrim($path, '/')) : null;
+    $storageUrl = static fn (?string $path): ?string => \App\Support\MediaUrl::resolve($path);
 
     $coverPhoto = $storageUrl($invitation->cover_photo);
     $groomPhoto = $storageUrl($invitation->groom_photo) ?: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80';

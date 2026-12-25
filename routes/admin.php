@@ -108,4 +108,5 @@ Route::post('/system/media-maintenance/cleanup', [MediaMaintenanceController::cl
 Route::get('/system/update', [SystemUpdateController::class, 'index'])->name('system.update');
 Route::post('/system/update/check', [SystemUpdateController::class, 'check'])->name('system.update.check');
 Route::post('/system/update/pull', [SystemUpdateController::class, 'pull'])->name('system.update.pull');
+Route::post('/system/update/sync', [SystemUpdateController::class, 'sync'])->name('system.update.sync');
 Route::put('/system/update/settings', [SystemUpdateController::class, 'settings'])->name('system.update.settings');

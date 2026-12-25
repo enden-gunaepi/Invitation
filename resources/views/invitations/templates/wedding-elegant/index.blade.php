@@ -20,7 +20,7 @@ x<!DOCTYPE html>
     @php
         $guest = $guest ?? null;
         $coverPhoto = $invitation->cover_photo
-            ? asset('storage/' . $invitation->cover_photo)
+            ? \App\Support\MediaUrl::resolve($invitation->cover_photo)
             : 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80';
         $displayTitle =
             $invitation->event_type === 'wedding'
@@ -37,16 +37,16 @@ x<!DOCTYPE html>
             ($invitation->event_time ? \Carbon\Carbon::parse($invitation->event_time)->format('H:i:s') : '00:00:00');
         $guestName = $guest->name ?? null;
         $openingPhoto = $invitation->photos->first()?->file_path
-            ? asset('storage/' . $invitation->photos->first()->file_path)
+            ? \App\Support\MediaUrl::resolve($invitation->photos->first()->file_path)
             : $coverPhoto;
         $blessingPhoto = $invitation->photos->skip(1)->first()?->file_path
-            ? asset('storage/' . $invitation->photos->skip(1)->first()->file_path)
+            ? \App\Support\MediaUrl::resolve($invitation->photos->skip(1)->first()->file_path)
             : $coverPhoto;
         $eventPhoto = $invitation->photos->skip(2)->first()?->file_path
-            ? asset('storage/' . $invitation->photos->skip(2)->first()->file_path)
+            ? \App\Support\MediaUrl::resolve($invitation->photos->skip(2)->first()->file_path)
             : $coverPhoto;
-        $bridePhoto = $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : $coverPhoto;
-        $groomPhoto = $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : $coverPhoto;
+        $bridePhoto = $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : $coverPhoto;
+        $groomPhoto = $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : $coverPhoto;
         $musicDirectUrl = $invitation->music_url
             ? \Illuminate\Support\Facades\Storage::url($invitation->music_url)
             : null;
@@ -68,23 +68,23 @@ x<!DOCTYPE html>
                 'year' => $story->year,
                 'title' => $story->title,
                 'description' => $story->description,
-                'background' => $story->photo_path ? asset('storage/' . $story->photo_path) : $coverPhoto,
+                'background' => $story->photo_path ? \App\Support\MediaUrl::resolve($story->photo_path) : $coverPhoto,
             ];
         });
         $galleryItems = $invitation->photos->values()->map(function ($photo) {
             return (object) [
-                'url' => asset('storage/' . $photo->file_path),
+                'url' => \App\Support\MediaUrl::resolve($photo->file_path),
                 'caption' => $photo->caption,
             ];
         });
         $giftPhoto = $invitation->photos->skip(3)->first()?->file_path
-            ? asset('storage/' . $invitation->photos->skip(3)->first()->file_path)
+            ? \App\Support\MediaUrl::resolve($invitation->photos->skip(3)->first()->file_path)
             : $coverPhoto;
         $closingPhoto = $invitation->photos->skip(4)->first()?->file_path
-            ? asset('storage/' . $invitation->photos->skip(4)->first()->file_path)
+            ? \App\Support\MediaUrl::resolve($invitation->photos->skip(4)->first()->file_path)
             : $coverPhoto;
         $poweredLogo = asset('logo/logoputih.png');
-        $igStoryPhoto = $invitation->ig_story_photo ? asset('storage/' . $invitation->ig_story_photo) : null;
+        $igStoryPhoto = $invitation->ig_story_photo ? \App\Support\MediaUrl::resolve($invitation->ig_story_photo) : null;
         $giftAccounts = $invitation->bankAccounts->count()
             ? $invitation->bankAccounts
             : collect(

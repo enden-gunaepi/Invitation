@@ -17,9 +17,9 @@
                 : '00:00:00')
         : null;
     $assetBase = asset('assets_invitation/flowertheme');
-    $coverPhoto = $invitation->cover_photo ? asset('storage/' . $invitation->cover_photo) : null;
-    $bridePhoto = $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : $coverPhoto;
-    $groomPhoto = $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : $coverPhoto;
+    $coverPhoto = $invitation->cover_photo ? \App\Support\MediaUrl::resolve($invitation->cover_photo) : null;
+    $bridePhoto = $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : $coverPhoto;
+    $groomPhoto = $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : $coverPhoto;
     $events = $invitation->events ?? collect();
     $wishes = $invitation->wishes ?? collect();
     $rsvps = $invitation->rsvps ?? collect();
@@ -45,7 +45,7 @@
     $galleryItems = ($invitation->photos ?? collect())
         ->map(
             fn($photo) => [
-                'url' => asset('storage/' . $photo->file_path),
+                'url' => \App\Support\MediaUrl::resolve($photo->file_path),
                 'caption' => $photo->caption ?: 'momen bahagia kami',
             ],
         )
@@ -866,7 +866,7 @@
 
                         <div
                             class="relative z-[2] mx-auto aspect-[9/16] w-full max-w-[250px] overflow-hidden rounded-[26px] bg-[#24452f] shadow-[0_18px_38px_rgba(36,69,47,.18)]">
-                            <img src="{{ asset('storage/' . $invitation->ig_story_photo) }}" alt="Template Instagram Story"
+                            <img src="{{ \App\Support\MediaUrl::resolve($invitation->ig_story_photo) }}" alt="Template Instagram Story"
                                 class="absolute inset-0 h-full w-full object-cover">
                             <div
                                 class="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-b from-transparent via-[#24452f]/52 to-[#0d1f26]/92">
@@ -962,7 +962,7 @@
             class="fixed bottom-[18px] z-20 hidden h-[42px] w-[42px] cursor-pointer place-items-center rounded-full border-0 bg-[rgba(67,96,86,.78)] text-white shadow-[0_12px_26px_rgba(40,71,55,.22)] [right:max(16px,calc((100vw-440px)/2+16px))]"
             id="musicToggle" aria-label="Toggle music">&#9834;</button>
         <audio id="weddingMusic" loop preload="none">
-            <source src="{{ $invitation->music_signed_url ?? asset('storage/' . $invitation->music_url) }}">
+            <source src="{{ $invitation->music_signed_url ?? \App\Support\MediaUrl::resolve($invitation->music_url) }}">
         </audio>
     @endif
 

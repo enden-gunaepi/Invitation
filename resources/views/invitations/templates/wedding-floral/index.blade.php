@@ -15,14 +15,14 @@
         $guestName = $guest->name ?? (request('to') ?: 'Tamu Undangan');
         $guestInvitationUrl = !empty($guest?->token) ? $guest->getInvitationUrl() : $invitation->getPublicUrl();
 
-        $coverPhoto = $invitation->cover_photo ? asset('storage/' . $invitation->cover_photo) : null;
-        $groomPhoto = $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : null;
-        $bridePhoto = $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : null;
-        $igStoryPhoto = $invitation->ig_story_photo ? asset('storage/' . $invitation->ig_story_photo) : null;
-        $musicUrl = $invitation->music_url ? asset('storage/' . $invitation->music_url) : null;
+        $coverPhoto = $invitation->cover_photo ? \App\Support\MediaUrl::resolve($invitation->cover_photo) : null;
+        $groomPhoto = $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : null;
+        $bridePhoto = $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : null;
+        $igStoryPhoto = $invitation->ig_story_photo ? \App\Support\MediaUrl::resolve($invitation->ig_story_photo) : null;
+        $musicUrl = $invitation->music_url ? \App\Support\MediaUrl::resolve($invitation->music_url) : null;
 
         $galleryPhotos = $invitation->photos;
-        $heroPhoto = $coverPhoto ?: ($galleryPhotos->first() ? asset('storage/' . $galleryPhotos->first()->file_path) : null);
+        $heroPhoto = $coverPhoto ?: ($galleryPhotos->first() ? \App\Support\MediaUrl::resolve($galleryPhotos->first()->file_path) : null);
 
         $eventDateText = $invitation->event_date ? $invitation->event_date->translatedFormat('l, d F Y') : 'Sabtu, 28 Maret 2026';
         $eventDayName = $invitation->event_date ? $invitation->event_date->translatedFormat('l') : 'Sabtu';
@@ -487,7 +487,7 @@
                             </span>
                             @if($story->photo_path)
                                 <div class="rounded-lg overflow-hidden ph h-32 shadow-sm">
-                                    <img src="{{ asset('storage/' . $story->photo_path) }}" class="w-full h-full object-cover" alt="{{ $story->title }}" onerror="this.style.display='none'">
+                                    <img src="{{ \App\Support\MediaUrl::resolve($story->photo_path) }}" class="w-full h-full object-cover" alt="{{ $story->title }}" onerror="this.style.display='none'">
                                 </div>
                             @endif
                             <div class="flex items-center gap-2 mt-2">
@@ -508,8 +508,8 @@
                 <p class="text-xs text-darkburgundy/70 mt-1 reveal">Momen indah yang kami abadikan</p>
                 <div class="grid grid-cols-2 gap-2.5 mt-5">
                     @foreach($galleryPhotos->take(6) as $photo)
-                        <div class="rounded-xl overflow-hidden ph aspect-[3/4] zoom cursor-pointer group relative shadow-sm border border-burgundy/15" onclick="openLightbox('{{ asset('storage/' . $photo->file_path) }}')">
-                            <img src="{{ asset('storage/' . $photo->file_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="{{ $photo->caption ?: 'Galeri' }}" loading="lazy" onerror="this.style.display='none'">
+                        <div class="rounded-xl overflow-hidden ph aspect-[3/4] zoom cursor-pointer group relative shadow-sm border border-burgundy/15" onclick="openLightbox('{{ \App\Support\MediaUrl::resolve($photo->file_path) }}')">
+                            <img src="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="{{ $photo->caption ?: 'Galeri' }}" loading="lazy" onerror="this.style.display='none'">
                             <div class="absolute inset-0 bg-darkburgundy/20 group-hover:bg-darkburgundy/40 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
                                 <iconify-icon icon="solar:magnifer-zoom-in-linear" class="text-2xl text-white drop-shadow"></iconify-icon>
                             </div>

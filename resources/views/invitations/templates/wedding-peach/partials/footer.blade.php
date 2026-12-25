@@ -1,7 +1,7 @@
 <!-- Penutup Section -->
 @php
     $footerPhoto = $invitation->photos->count() > 2 ? $invitation->photos->get(2) : $invitation->photos->first();
-    $bgUrl = $footerPhoto ? asset('storage/' . $footerPhoto->file_path) : 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80';
+    $bgUrl = $footerPhoto ? \App\Support\MediaUrl::resolve($footerPhoto->file_path) : 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80';
 @endphp
 <section id="closing" class="relative flex flex-col items-center text-center py-stack-xl px-margin-page overflow-hidden min-h-[80vh] justify-center pb-32">
     

@@ -360,18 +360,18 @@
         $coupleName = trim(
             ($invitation->bride_name ?? 'Mempelai Wanita') . ' & ' . ($invitation->groom_name ?? 'Mempelai Pria'),
         );
-        $coverImage = $invitation->cover_photo ? asset('storage/' . $invitation->cover_photo) : null;
+        $coverImage = $invitation->cover_photo ? \App\Support\MediaUrl::resolve($invitation->cover_photo) : null;
         $slideshowImages = [];
         if ($invitation->cover_photo) {
-            $slideshowImages[] = asset('storage/' . $invitation->cover_photo);
+            $slideshowImages[] = \App\Support\MediaUrl::resolve($invitation->cover_photo);
         }
         foreach ($invitation->photos as $photo) {
-            $slideshowImages[] = asset('storage/' . $photo->file_path);
+            $slideshowImages[] = \App\Support\MediaUrl::resolve($photo->file_path);
         }
         $slideshowImages = array_values(array_unique($slideshowImages));
 
-        $groomPhoto = $invitation->groom_photo ? asset('storage/' . $invitation->groom_photo) : null;
-        $bridePhoto = $invitation->bride_photo ? asset('storage/' . $invitation->bride_photo) : null;
+        $groomPhoto = $invitation->groom_photo ? \App\Support\MediaUrl::resolve($invitation->groom_photo) : null;
+        $bridePhoto = $invitation->bride_photo ? \App\Support\MediaUrl::resolve($invitation->bride_photo) : null;
         $eventDateText = $invitation->event_date ? $invitation->event_date->translatedFormat('d.m.y') : '-';
         $eventDateIso = $invitation->event_date ? $invitation->event_date->format('Y-m-d') : null;
         $eventTimeIso = $invitation->event_time
@@ -833,7 +833,7 @@
                                 @foreach ($invitation->photos as $photo)
                                     <div
                                         class="swiper-slide cursor-pointer opacity-60 transition-all duration-300 rounded-lg">
-                                        <img src="{{ asset('storage/' . $photo->file_path) }}"
+                                        <img src="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}"
                                             class="w-full h-16 md:h-24 object-cover rounded-lg border-2 border-transparent">
                                     </div>
                                 @endforeach
@@ -851,9 +851,9 @@
                         <div class="swiper-wrapper">
                             @foreach ($invitation->photos as $photo)
                                 <div class="swiper-slide">
-                                    <a href="{{ asset('storage/' . $photo->file_path) }}" data-fancybox="gallery"
+                                    <a href="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}" data-fancybox="gallery"
                                         data-caption="{{ $photo->caption ?: '' }}">
-                                        <img src="{{ asset('storage/' . $photo->file_path) }}"
+                                        <img src="{{ \App\Support\MediaUrl::resolve($photo->file_path) }}"
                                             alt="{{ $photo->caption ?: '' }}"
                                             class="w-full h-[60vh] object-cover hover:scale-105 transition-transform duration-700 cursor-pointer">
                                     </a>
@@ -913,7 +913,7 @@
                     const dateText = @json($igStoryDate);
                     const websiteUrl = 'janjisucikita.com';
                     const igHandle = '-';
-                    const photoSrc = @json(asset('storage/' . $invitation->ig_story_photo));
+                    const photoSrc = @json(\App\Support\MediaUrl::resolve($invitation->ig_story_photo));
 
                     const scriptFont = new FontFace('GreatVibes',
                         'url(https://fonts.gstatic.com/s/greatvibes/v18/RWmMoKWR9v4ksMfaWd_JN9XFiaQ.woff2)');
@@ -1214,7 +1214,7 @@
             <section class="relative px-6 py-20 overflow-hidden">
                 <div class="absolute inset-0">
                     @if ($invitation->photos->first())
-                        <img src="{{ asset('storage/' . $invitation->photos->first()->file_path) }}"
+                        <img src="{{ \App\Support\MediaUrl::resolve($invitation->photos->first()->file_path) }}"
                             alt="Love Story Background" class="w-full h-full object-cover">
                     @elseif($coverImage)
                         <img src="{{ $coverImage }}" alt="Love Story Background"
@@ -1257,7 +1257,7 @@
                                 </div>
                                 <div class="relative">
                                     @if ($story->photo_path)
-                                        <img src="{{ asset('storage/' . $story->photo_path) }}"
+                                        <img src="{{ \App\Support\MediaUrl::resolve($story->photo_path) }}"
                                             alt="{{ $story->title }}"
                                             class="w-full h-56 md:h-[320px] object-cover rounded-t-[30px]">
                                     @else
@@ -1382,7 +1382,7 @@
 
     @if ($invitation->music_url)
         <audio id="bgMusic" loop>
-            <source src="{{ asset('storage/' . $invitation->music_url) }}" type="audio/mpeg">
+            <source src="{{ \App\Support\MediaUrl::resolve($invitation->music_url) }}" type="audio/mpeg">
         </audio>
     @endif
 
